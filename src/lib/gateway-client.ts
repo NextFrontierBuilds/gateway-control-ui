@@ -87,7 +87,7 @@ export class BrowserGatewayClient {
   }
 
   private handleOpen() {
-    console.log("[gw] WebSocket opened, waiting for challenge...");
+    if (import.meta.env.DEV) console.log("[gw] WebSocket opened, waiting for challenge...");
   }
 
   private handleMessage(e: MessageEvent) {
@@ -95,12 +95,12 @@ export class BrowserGatewayClient {
     try {
       frame = JSON.parse(e.data as string);
     } catch {
-      console.warn("[gw] Failed to parse frame:", e.data);
+      if (import.meta.env.DEV) console.warn("[gw] Failed to parse frame:", e.data);
       return;
     }
 
     const type = frame.type as string;
-    console.log("[gw] frame:", type, (frame.event as string) || (frame.id as string) || "", frame.ok);
+    if (import.meta.env.DEV) console.log("[gw] frame:", type, (frame.event as string) || (frame.id as string) || "", frame.ok);
 
     if (type === "event") {
       const event = frame.event as string;
@@ -108,7 +108,7 @@ export class BrowserGatewayClient {
 
       if (event === "connect.challenge") {
         // Respond with connect handshake — protocol v3, operator role
-        console.log("[gw] Got challenge, sending connect with auth:", !!this.config.auth?.token);
+        if (import.meta.env.DEV) console.log("[gw] Got challenge, sending connect with auth:", !!this.config.auth?.token);
         this.connectRequestId = String(++this.requestId);
         this.ws!.send(JSON.stringify({
           type: "req",
@@ -185,7 +185,7 @@ export class BrowserGatewayClient {
       methods: features?.methods || [],
       events: features?.events || [],
     };
-    console.log("[gw] hello-ok! methods:", this._serverInfo.methods.length, "events:", this._serverInfo.events.length);
+    if (import.meta.env.DEV) console.log("[gw] hello-ok! methods:", this._serverInfo.methods.length, "events:", this._serverInfo.events.length);
     this.setConnected(true);
   }
 
