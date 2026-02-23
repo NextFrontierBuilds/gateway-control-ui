@@ -41,7 +41,8 @@ function getGatewayUrl(): string {
 function createClient(): BrowserGatewayClient {
   const urlToken = new URLSearchParams(window.location.search).get("token");
   const savedToken = localStorage.getItem("gateway-token");
-  const token = urlToken || savedToken || undefined;
+  const envToken = import.meta.env.VITE_GATEWAY_TOKEN;
+  const token = urlToken || savedToken || envToken || undefined;
   if (urlToken) localStorage.setItem("gateway-token", urlToken);
 
   const config: GatewayConfig = {
