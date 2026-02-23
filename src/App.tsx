@@ -58,12 +58,9 @@ const VIEWS: Record<View, React.FC> = {
 };
 
 function getInitialView(): View {
-  const hasGatewayUrl = !!localStorage.getItem("gateway-url");
-  const hasGatewayToken = !!localStorage.getItem("gateway-token");
-  const loc = window.location;
-  const isLocal = loc.hostname === "localhost" || loc.hostname === "127.0.0.1" || loc.port === "5173" || loc.port === "5174" || loc.port === "5175";
-  // First-run on a deployed host: show settings to configure connection
-  if (!isLocal && (!hasGatewayUrl || !hasGatewayToken)) return "settings";
+  // AuthGate handles first-run config on deployed hosts (gateway URL + token
+  // are injected into localStorage after password login), so we always start
+  // on overview. Settings remains accessible from the sidebar for manual config.
   return "overview";
 }
 

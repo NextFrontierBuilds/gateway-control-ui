@@ -29,8 +29,10 @@ export default function AuthGate({ children }: { children: ReactNode }) {
         body: JSON.stringify({ password }),
       });
       if (!res.ok) { setError("Wrong password"); return; }
-      const { token } = await res.json();
+      const { token, gateway } = await res.json();
       localStorage.setItem("gw-session", token);
+      if (gateway?.url) localStorage.setItem("gateway-url", gateway.url);
+      if (gateway?.token) localStorage.setItem("gateway-token", gateway.token);
       setState("ok");
     } catch {
       setError("Connection failed");

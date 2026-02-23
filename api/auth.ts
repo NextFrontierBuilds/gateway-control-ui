@@ -12,7 +12,14 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === "POST") {
     const { password: input } = req.body || {};
     if (input !== password) return res.status(401).json({ ok: false });
-    return res.json({ ok: true, token: sessionToken(password) });
+    return res.json({
+      ok: true,
+      token: sessionToken(password),
+      gateway: {
+        url: process.env.VITE_GATEWAY_URL || undefined,
+        token: process.env.GATEWAY_TOKEN || undefined,
+      },
+    });
   }
 
   if (req.method === "GET") {
