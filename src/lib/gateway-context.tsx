@@ -9,10 +9,20 @@ interface GatewayContextValue {
 
 const GatewayContext = createContext<GatewayContextValue | null>(null);
 
+function isLocalhost(url: string): boolean {
+  return /127\.0\.0\.1|localhost/.test(url);
+}
+
+function isDeployedHost(): boolean {
+  const h = window.location.hostname;
+  return h !== "localhost" && h !== "127.0.0.1" && !["5173", "5174", "5175"].includes(window.location.port);
+}
+
 function getGatewayUrl(): string {
   // 1. Check localStorage for user-configured URL
+  //    Skip stale localhost URLs when running on a deployed host
   const saved = localStorage.getItem("gateway-url");
-  if (saved) return saved;
+  if (saved && !(isDeployedHost() && isLocalhost(saved))) return saved;
 
   // 2. Build-time env var (set via Vercel env)
   const envUrl = import.meta.env.VITE_GATEWAY_URL;
