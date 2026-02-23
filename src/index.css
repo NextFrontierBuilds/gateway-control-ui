@@ -125,6 +125,19 @@
 	.app-sidebar.is-open {
 		transform: translateX(0);
 	}
+	.sidebar-backdrop {
+		display: block;
+		position: fixed;
+		inset: 0;
+		top: var(--header-height);
+		z-index: 40;
+		background: rgba(0, 0, 0, 0.4);
+	}
+	.app-main { padding: 0; }
+}
+
+@media (min-width: 769px) {
+	.sidebar-backdrop { display: none; }
 }
 
 /* Modal overlay */

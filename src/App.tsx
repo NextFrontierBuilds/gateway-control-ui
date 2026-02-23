@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { GatewayProvider } from "./lib/gateway-context";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
@@ -68,7 +68,13 @@ function getInitialView(): View {
 
 export default function App() {
   const [currentView, setCurrentView] = useState<View>(getInitialView);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const ViewComponent = VIEWS[currentView];
+
+  const handleViewChange = useCallback((view: View) => {
+    setCurrentView(view);
+    setSidebarOpen(false);
+  }, []);
 
   // Auto-seed on first load if stores are empty
   useEffect(() => {
@@ -83,8 +89,18 @@ export default function App() {
   return (
     <GatewayProvider>
       <div className="app-layout">
-        <Header />
-        <Sidebar currentView={currentView} onViewChange={setCurrentView} />
+        <Header onMenuToggle={() => setSidebarOpen((o) => !o)} />
+        {sidebarOpen && (
+          <div
+            className="sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+        <Sidebar
+          currentView={currentView}
+          onViewChange={handleViewChange}
+          isOpen={sidebarOpen}
+        />
         <main className="app-main">
           <ViewComponent />
         </main>

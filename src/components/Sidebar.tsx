@@ -46,11 +46,12 @@ const MISSION_VIEWS: { id: View; label: string; icon: typeof IconDashboard }[] =
 interface SidebarProps {
   currentView: View;
   onViewChange: (view: View) => void;
+  isOpen?: boolean;
 }
 
-export default function Sidebar({ currentView, onViewChange }: SidebarProps) {
+export default function Sidebar({ currentView, onViewChange, isOpen }: SidebarProps) {
   return (
-    <nav className="app-sidebar border-r border-border bg-card py-2 flex flex-col">
+    <nav className={`app-sidebar border-r border-border bg-card py-2 flex flex-col ${isOpen ? "is-open" : ""}`}>
       <div className="flex-1 overflow-y-auto">
         <Section label="Gateway" items={GATEWAY_VIEWS} current={currentView} onChange={onViewChange} />
         <div className="mx-3 my-2 border-t border-border" />
