@@ -14,12 +14,16 @@ function getGatewayUrl(): string {
   const saved = localStorage.getItem("gateway-url");
   if (saved) return saved;
 
-  // 2. Dev mode: hardcoded localhost
+  // 2. Build-time env var (set via Vercel env)
+  const envUrl = import.meta.env.VITE_GATEWAY_URL;
+  if (envUrl) return envUrl;
+
+  // 3. Dev mode: hardcoded localhost
   const loc = window.location;
   const isDev = loc.port === "5173" || loc.port === "5174" || loc.port === "5175";
   if (isDev) return "ws://127.0.0.1:18789";
 
-  // 3. Same-origin (served by gateway directly)
+  // 4. Same-origin (served by gateway directly)
   const wsProtocol = loc.protocol === "https:" ? "wss:" : "ws:";
   return `${wsProtocol}//${loc.host}`;
 }
