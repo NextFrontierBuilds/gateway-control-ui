@@ -1,73 +1,90 @@
-# React + TypeScript + Vite
+# Gateway Control UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Full-featured SPA dashboard for AI gateway management with 17+ views.**
 
-Currently, two official plugins are available:
+Built with React, TypeScript, Vite, and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Gateway Management
+- **Overview** — Real-time gateway status and metrics
+- **Sessions** — Active session monitoring and management
+- **Chat** — Direct interaction with AI agents
+- **Config** — Gateway configuration editor
+- **Cron** — Scheduled job management
+- **Logs** — Live log streaming and filtering
+- **Approvals** — Pending action approval queue
+- **Nodes** — Connected device management
+- **Skills** — Skill library browser
 
-## Expanding the ESLint configuration
+### Mission Control
+- **Status Dashboard** — System health overview
+- **Tasks** — Task tracking and management
+- **Calendar** — Schedule visualization
+- **CRM** — Contact and relationship management
+- **Memory Browser** — AI memory inspection
+- **Content Pipeline** — Content workflow management
+- **Webhook Monitor** — Incoming webhook tracking
+- **Office View** — Workspace overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Quick Start
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# Install dependencies
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Copy environment variables
+cp .env.example .env
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Framework:** React 18 with TypeScript
+- **Build:** Vite
+- **Styling:** Tailwind CSS
+- **State:** React hooks + context
+- **Routing:** React Router
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
+
 ```
+src/
+├── components/     # Reusable UI components
+│   ├── AuthGate.tsx
+│   ├── Header.tsx
+│   └── Sidebar.tsx
+├── views/
+│   ├── gateway/    # Gateway management views
+│   └── mission/    # Mission control views
+├── lib/            # Utilities and API clients
+├── App.tsx
+└── main.tsx
+```
+
+## Environment Variables
+
+```env
+VITE_GATEWAY_URL=http://localhost:3000
+VITE_API_TOKEN=your-token-here
+```
+
+## Deployment
+
+Deploy to Vercel, Netlify, or any static hosting:
+
+```bash
+npm run build
+# Output in dist/
+```
+
+## License
+
+MIT
